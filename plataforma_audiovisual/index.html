@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0b0d12" />
+  <meta name="description" content="NOVA — descubre películas, series y videos en una experiencia audiovisual." />
+  <title>NOVA — Tu universo audiovisual</title>
+  <link rel="stylesheet" href="src/styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Saltar al contenido principal</a>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#inicio" aria-label="NOVA inicio">
+        <span class="brand-mark"><i></i><i></i><i></i></span>
+        <span>NOVA<span class="brand-dot">.</span></span>
+      </a>
+      <div class="side-label">MENÚ PRINCIPAL</div>
+      <nav class="side-nav" aria-label="Navegación principal">
+        <button class="nav-link active" data-page="inicio"><span class="nav-icon">⌂</span> Inicio</button>
+        <button class="nav-link" data-page="catalogo"><span class="nav-icon">▦</span> Explorar</button>
+        <button class="nav-link" data-page="series"><span class="nav-icon">▤</span> Series</button>
+        <button class="nav-link" data-page="peliculas"><span class="nav-icon">▣</span> Películas</button>
+        <button class="nav-link" data-page="colecciones"><span class="nav-icon">▧</span> Colecciones</button>
+        <button class="nav-link" data-page="internautas"><span class="nav-icon">◎</span> Internautas</button>
+      </nav>
+      <div class="side-label side-label-spaced">TU ESPACIO</div>
+      <nav class="side-nav">
+        <button class="nav-link" data-page="mi-lista"><span class="nav-icon">♡</span> Mi lista <span class="nav-count" id="watchlist-count">0</span></button>
+        <button class="nav-link" data-page="calificados"><span class="nav-icon">★</span> Mejor calificados</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="upgrade-card">
+          <div class="upgrade-orb">✦</div>
+          <strong>Tu próxima historia<br>te está esperando.</strong>
+          <span>Explora miles de posibilidades.</span>
+          <button data-page="catalogo">Descubrir contenido <span>↗</span></button>
+        </div>
+        <div class="profile-mini">
+          <div class="avatar">NV</div>
+          <div><strong>Invitado NOVA</strong><span>Perfil de prueba</span></div>
+          <button class="more-btn" title="Opciones">···</button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-area" id="main-content" tabindex="-1">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobile-menu" aria-label="Abrir menú">☰</button>
+        <div class="breadcrumb"><span>Tu universo</span><b>/</b><strong id="current-section">Inicio</strong></div>
+        <div class="top-actions">
+          <label class="search-box"><span>⌕</span><input id="global-search" type="search" placeholder="Buscar películas, series..." autocomplete="off"><kbd>⌘ K</kbd></label>
+          <button class="icon-button notification-button" aria-label="Notificaciones" title="Notificaciones">♧<i></i></button>
+          <button class="top-avatar" id="account-open" aria-label="Abrir cuenta">NV</button>
+        </div>
+      </header>
+
+      <div class="content-wrap">
+        <section class="page active" id="page-inicio">
+          <section class="hero" id="hero" aria-label="Series mejor clasificadas">
+            <div class="hero-image" id="hero-image"></div>
+            <div class="hero-shade"></div>
+            <div class="hero-content">
+              <div class="eyebrow"><span class="live-dot"></span> TOP DEL RANKING <span class="eyebrow-line"></span> SERIE DESTACADA</div>
+              <h1 id="hero-title">Cargando ranking...</h1>
+              <p class="hero-copy" id="hero-copy"></p>
+              <div class="hero-meta" id="hero-meta"></div>
+              <div class="hero-buttons"><button class="btn-primary" id="hero-play"><span>▶</span> Ver ahora</button><button class="btn-glass" id="hero-details"><span>＋</span> Más información</button></div>
+            </div>
+            <div class="hero-index">
+              <button type="button" class="hero-nav" id="hero-prev" aria-label="Serie anterior">‹</button>
+              <span id="hero-current">01</span><i></i><span id="hero-total">03</span>
+              <button type="button" class="hero-nav" id="hero-next" aria-label="Siguiente serie">›</button>
+            </div>
+            <div class="hero-bottom-note"><span id="hero-rank-label">N.º 1 DEL RANKING</span><span>IMAGEN · HISTORIA · EMOCIÓN</span></div>
+          </section>
+
+          <section class="section-block trend-block">
+            <div class="section-heading"><div><div class="section-kicker">LO QUE TODOS ESTÁN VIENDO</div><h2><span class="heading-icon fire">↗</span> Tendencias <span class="heading-muted">de hoy</span></h2></div><button class="text-link" data-page="catalogo">Ver todo <span>→</span></button></div>
+            <div class="trend-grid" id="trending-grid"></div>
+          </section>
+
+          <section class="section-block">
+            <div class="section-heading"><div><div class="section-kicker">HISTORIAS QUE ENGANCHAN</div><h2>Series <span class="heading-muted">para maratonear</span></h2></div><button class="text-link" data-page="series">Explorar series <span>→</span></button></div>
+            <div class="poster-row" id="series-row"></div>
+          </section>
+
+          <section class="section-block">
+            <div class="section-heading"><div><div class="section-kicker">RECIÉN LLEGADOS</div><h2>Nuevos <span class="heading-muted">lanzamientos</span></h2></div><button class="text-link" data-page="catalogo">Ver catálogo <span>→</span></button></div>
+            <div class="poster-row" id="new-row"></div>
+          </section>
+
+          <section class="section-block bottom-section">
+            <div class="section-heading"><div><div class="section-kicker">EL PÚBLICO DECIDE</div><h2>Los mejor <span class="heading-muted">calificados</span></h2></div><button class="text-link" data-page="calificados">Ver ranking <span>→</span></button></div>
+            <div class="rated-row" id="rated-row"></div>
+          </section>
+        </section>
+
+        <section class="page" id="page-catalogo">
+          <div class="page-intro"><div><div class="section-kicker">ENCUENTRA TU PRÓXIMA HISTORIA</div><h1>Explora el <em>universo NOVA</em></h1><p>Películas, series y videos seleccionados para ti.</p></div><div class="intro-stat"><strong id="catalog-count">0</strong><span>títulos disponibles</span></div></div>
+          <div class="filter-bar"><div class="filter-pills" id="type-filters"><button class="filter-pill active" data-filter="Todos">Todos</button><button class="filter-pill" data-filter="Película">Películas</button><button class="filter-pill" data-filter="Serie">Series</button><button class="filter-pill" data-filter="Video">Videos</button></div><select id="genre-filter" aria-label="Filtrar por género"><option value="Todos">Todos los géneros</option><option>Ciencia ficción</option><option>Acción</option><option>Drama</option><option>Fantasía</option><option>Documental</option><option>Misterio</option></select><select id="sort-filter" aria-label="Ordenar catálogo"><option value="popular">Más populares</option><option value="rating">Mejor calificados</option><option value="recent">Más recientes</option><option value="az">Nombre A–Z</option></select></div>
+          <div class="catalog-grid" id="catalog-grid"></div>
+          <div class="empty-state hidden" id="catalog-empty"><div>⌕</div><h3>No encontramos resultados</h3><p>Prueba con otra búsqueda o cambia los filtros.</p></div>
+        </section>
+
+        <section class="page" id="page-series">
+          <div class="page-intro"><div><div class="section-kicker">UN CAPÍTULO MÁS</div><h1>Universos en <em>episodios</em></h1><p>Todas tus historias favoritas, organizadas por temporadas.</p></div></div>
+          <div class="feature-strip"><div><span class="feature-symbol">▤</span><div><strong>Todo en su lugar</strong><span>Temporadas y episodios ordenados en una sola ficha.</span></div></div><span class="strip-count">COLECCIÓN DE SERIES</span></div>
+          <div class="catalog-grid" id="series-grid"></div>
+        </section>
+
+        <section class="page" id="page-peliculas">
+          <div class="page-intro"><div><div class="section-kicker">UNA HISTORIA. UNA GRAN PANTALLA.</div><h1>Películas <em>destacadas</em></h1><p>Elige una portada y descubre todos los detalles.</p></div></div>
+          <div class="catalog-grid" id="movies-grid"></div>
+        </section>
+
+        <section class="page" id="page-colecciones">
+          <div class="page-intro"><div><div class="section-kicker">HISTORIAS QUE SE CONECTAN</div><h1>Explora por <em>colecciones</em></h1><p>Sagas, universos y contenidos relacionados reunidos en un mismo lugar.</p></div></div>
+          <div class="collection-grid" id="collection-grid"></div>
+        </section>
+
+        <section class="page" id="page-internautas">
+          <div class="page-intro"><div><div class="section-kicker">ACCESO PARA TODOS</div><h1>Comunidad <em>internauta</em></h1><p>Descubre y reproduce el catálogo público. No necesitas permisos de administración para explorar.</p></div><div class="intro-stat"><strong id="public-count">0</strong><span>contenidos públicos</span></div></div>
+          <div class="public-info-strip"><span>◉</span><div><strong>Explora libremente</strong><p>Los visitantes pueden ver fichas, temporadas, episodios y tendencias. Para guardar favoritos o calificar, crea una cuenta gratuita.</p></div><button class="btn-glass" id="public-account-open">Crear cuenta</button></div>
+          <div class="filter-bar"><div class="filter-pills" id="public-type-filters"><button class="filter-pill active" data-public-filter="Todos">Todos</button><button class="filter-pill" data-public-filter="Película">Películas</button><button class="filter-pill" data-public-filter="Serie">Series</button><button class="filter-pill" data-public-filter="Video">Videos</button></div><input class="public-search" id="public-search" type="search" placeholder="Buscar en el catálogo público..."></div>
+          <div class="catalog-grid" id="public-catalog-grid"></div>
+        </section>
+
+        <section class="page" id="page-mi-lista">
+          <div class="page-intro"><div><div class="section-kicker">GUARDADO PARA DESPUÉS</div><h1>Mi <em>lista</em></h1><p>Tu selección personal, siempre a mano.</p></div></div>
+          <div class="catalog-grid" id="watchlist-grid"></div><div class="empty-state hidden" id="watchlist-empty"><div>♡</div><h3>Tu lista está esperando historias</h3><p>Guarda una película o serie con el botón + para encontrarla aquí.</p><button class="btn-primary" data-page="catalogo">Explorar catálogo</button></div>
+        </section>
+
+        <section class="page" id="page-calificados">
+          <div class="page-intro"><div><div class="section-kicker">LA OPINIÓN DE LA COMUNIDAD</div><h1>Favoritos del <em>público</em></h1><p>Producciones ordenadas por su valoración.</p></div></div>
+          <div class="ranking-list" id="ranking-list"></div>
+        </section>
+
+        <section class="page" id="page-admin">
+          <div class="page-intro"><div><div class="section-kicker">CENTRO DE CONTROL</div><h1 id="admin-page-title">Panel del <em>propietario</em></h1><p id="admin-page-description">Control completo del catálogo: publicar, editar y eliminar contenidos.</p></div><span class="admin-badge" id="admin-role-badge">● PROPIETARIO</span></div>
+          <div class="admin-layout">
+            <form class="admin-form" id="upload-form">
+              <div class="form-heading"><div><span class="section-kicker">NUEVA PUBLICACIÓN</span><h2>Subir contenido</h2></div><span class="upload-icon">↑</span></div>
+              <label class="field-label">Título del contenido<input name="title" required maxlength="90" placeholder="Ej. La ciudad sumergida"></label>
+              <div class="field-row"><label class="field-label">Tipo<select name="type"><option>Película</option><option>Serie</option><option>Video</option></select></label><label class="field-label">Género<select name="genre"><option>Ciencia ficción</option><option>Acción</option><option>Drama</option><option>Fantasía</option><option>Documental</option><option>Misterio</option></select></label></div>
+              <label class="field-label">Descripción<textarea name="description" required rows="3" maxlength="350" placeholder="Cuenta de qué trata... "></textarea></label>
+              <label class="field-label">Imagen de portada <span class="optional">(JPG, PNG o WEBP)</span><input name="poster" type="file" accept="image/png,image/jpeg,image/webp"></label>
+              <label class="field-label">Archivo de video <span class="optional">(MP4, WEBM u OGG · máximo 500 MB)</span><input name="video" type="file" accept="video/mp4,video/webm,video/ogg"></label>
+              <div class="upload-note"><span>ⓘ</span><p>El límite de selección es 500 MB. El archivo se reproduce desde esta sesión del navegador y no queda subido a un servidor; para publicarlo a todos los usuarios se necesita backend y almacenamiento de video.</p></div>
+              <button class="btn-primary submit-upload" type="submit"><span>＋</span> Agregar al catálogo</button>
+              <div class="form-message" id="form-message" role="status"></div>
+            </form>
+            <div class="admin-side">
+              <div class="admin-summary"><div class="summary-top"><span class="section-kicker">RESUMEN DEL CATÁLOGO</span><span class="summary-live">● LOCAL</span></div><div class="summary-number" id="admin-total">0</div><span>contenidos registrados</span><div class="summary-divider"></div><div class="summary-breakdown"><div><span>Películas</span><strong id="admin-movies">0</strong></div><div><span>Series</span><strong id="admin-series">0</strong></div><div><span>Videos</span><strong id="admin-videos">0</strong></div></div></div>
+              <div class="admin-tip"><div class="tip-icon">✦</div><div><strong>Consejo de publicación</strong><p>Usa una portada horizontal para el contenido destacado y una imagen vertical para las tarjetas del catálogo. Mantén títulos y descripciones claros.</p></div></div>
+              <div class="admin-warning"><strong>Antes de publicar</strong><p>Verifica que tienes los derechos o autorización para distribuir cada video, película y serie que subas.</p></div>
+            </div>
+          </div>
+          <form class="admin-form episode-admin-form" id="episode-form">
+            <div class="form-heading"><div><span class="section-kicker">ORGANIZACIÓN DE SERIES</span><h2>Agregar episodio a una serie</h2></div><span class="upload-icon">▤</span></div>
+            <div class="episode-admin-grid">
+              <label class="field-label">Serie<select name="seriesId" id="episode-series-select" required><option value="">Primero crea una serie</option></select></label>
+              <label class="field-label">Número de temporada<input name="seasonNumber" type="number" min="1" max="99" value="1" required></label>
+              <label class="field-label">Nombre de temporada<input name="seasonTitle" maxlength="80" value="Temporada 1" required></label>
+              <label class="field-label">Título del episodio<input name="episodeTitle" maxlength="90" placeholder="Ej. La primera señal" required></label>
+              <label class="field-label episode-file-field">Archivo de video <span class="optional">(máximo 500 MB)</span><input name="episodeVideo" type="file" accept="video/mp4,video/webm,video/ogg"></label>
+              <div class="episode-submit-wrap"><button class="btn-primary" type="submit">＋ Agregar episodio</button><div class="form-message" id="episode-message" role="status"></div></div>
+            </div>
+            <div class="upload-note"><span>ⓘ</span><p>Agrega los capítulos uno por uno y asígnalos a su temporada. El orden se determina por la secuencia de carga; el límite por archivo es 500 MB y esta demo no almacena los videos en un servidor.</p></div>
+          </form>
+          <section class="admin-manage-panel"><div class="form-heading"><div><span class="section-kicker">CONTROL TOTAL DEL CATÁLOGO</span><h2>Modificar o eliminar contenido</h2><p>Como propietario puedes editar los datos y eliminar cualquier publicación.</p></div></div><div id="admin-content-list" class="admin-content-list"></div></section>
+        </section>
+      </div>
+      <footer class="footer"><a class="footer-brand" href="#inicio">NOVA<span>.</span></a><span>Descubre. Reproduce. Comparte historias.</span><span>PROTOTIPO MVP · 2026</span></footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="modal-backdrop"></div>
+  <section class="detail-modal hidden" id="detail-modal" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+    <button class="modal-close" data-close-modal aria-label="Cerrar">×</button>
+    <div class="detail-visual" id="detail-visual"><div class="detail-visual-shade"></div><div class="detail-visual-copy"><span class="section-kicker" id="detail-kicker">NOVA SELECTION</span><h2 id="detail-title">Título</h2><div class="detail-meta" id="detail-meta"></div></div></div>
+    <div class="detail-body"><div class="detail-main"><p id="detail-description"></p><div class="detail-actions"><button class="btn-primary" id="detail-play">▶ Reproducir</button><button class="btn-glass" id="detail-watchlist">＋ Mi lista</button></div><div class="season-area hidden" id="season-area"><div class="season-heading"><h3>Episodios</h3><select id="season-select" aria-label="Seleccionar temporada"></select></div><div class="episode-list" id="episode-list"></div></div></div><aside class="rating-panel"><span class="section-kicker">VALORACIÓN DE LA COMUNIDAD</span><div class="rating-big" id="detail-rating">9.2</div><div class="stars-static" id="detail-stars">★★★★★</div><span class="rating-count" id="detail-votes">Basado en 128 opiniones</span><div class="rate-divider"></div><strong>¿Qué te pareció?</strong><span class="your-rating" id="your-rating-label">Tu voto: aún no has calificado</span><div class="interactive-stars" id="interactive-stars" aria-label="Calificar de 1 a 5 estrellas"><button data-star="1" aria-label="1 estrella">★</button><button data-star="2" aria-label="2 estrellas">★</button><button data-star="3" aria-label="3 estrellas">★</button><button data-star="4" aria-label="4 estrellas">★</button><button data-star="5" aria-label="5 estrellas">★</button></div><small>Tu valoración se guarda en este navegador.</small></aside></div>
+  </section>
+
+  <section class="player-modal hidden" id="player-modal" role="dialog" aria-modal="true" aria-label="Reproductor de video"><button class="modal-close player-close" data-close-player aria-label="Cerrar">×</button><div class="player-screen" id="player-screen"><video id="video-player" playsinline preload="metadata" aria-label="Video en reproducción"></video><div class="player-placeholder" id="player-placeholder"><div class="play-orb">▶</div><strong id="player-title">Reproducción de demostración</strong><span>Selecciona un video propio desde el panel de administración para probar la reproducción.</span></div><div class="player-controls hidden" id="player-controls" aria-label="Controles de reproducción"><button type="button" class="player-control" id="player-play-toggle" aria-label="Reproducir" title="Reproducir o pausar">▶</button><span class="player-time" id="player-current-time">0:00</span><input class="player-progress" id="player-progress" type="range" min="0" max="1000" value="0" aria-label="Posición del video"><span class="player-time" id="player-duration">0:00</span><button type="button" class="player-control player-volume-button" id="player-mute-toggle" aria-label="Silenciar" title="Silenciar o activar sonido">🔊</button><input class="player-volume" id="player-volume" type="range" min="0" max="1" step="0.05" value="1" aria-label="Volumen"><button type="button" class="player-control" id="player-fullscreen" aria-label="Pantalla completa" title="Pantalla completa">⛶</button></div></div><div class="player-caption"><span id="player-caption-title">NOVA PLAYER</span><span>REPRODUCTOR</span></div></section>
+  <section class="account-modal hidden" id="account-modal" role="dialog" aria-modal="true" aria-labelledby="account-title"><button class="modal-close" data-close-account aria-label="Cerrar">×</button><div class="section-kicker">TU ESPACIO NOVA</div><h2 id="account-title">Tu cuenta</h2><div id="account-current" class="hidden"></div><div id="account-forms"><div class="account-tabs"><button class="active" data-account-tab="login">Iniciar sesión</button><button data-account-tab="register">Crear cuenta</button></div><form id="account-login-form"><label class="field-label">Correo electrónico<input name="email" type="email" required autocomplete="email"></label><label class="field-label">Contraseña<input name="password" type="password" required autocomplete="current-password"></label><button class="btn-primary" type="submit">Entrar a mi cuenta</button></form><form id="account-register-form" class="hidden"><label class="field-label">Nombre<input name="name" required maxlength="60"></label><label class="field-label">Correo electrónico<input name="email" type="email" required autocomplete="email"></label><label class="field-label">Contraseña<input name="password" type="password" minlength="8" required autocomplete="new-password"></label><button class="btn-primary" type="submit">Crear cuenta gratuita</button></form></div><p class="account-note">La cuenta de esta versión es local de demostración. Para cuentas reales y seguras se necesita conectar el backend.</p><div class="form-message" id="account-message" role="status"></div></section>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="src/data.js"></script>
+  <script src="src/app.js"></script>
+</body>
+</html>
